@@ -1,0 +1,25 @@
+{
+  "_comment": "BR-UTM default decision ruleset. Edit to customise per-scope evaluation.",
+  "ruleset_name": "BR-UTM Default v1",
+  "rules": [
+    {
+      "id": "R001",
+      "description": "Any test whose name matches the mandatory_keywords list is treated as mandatory. A failure results in REJECTED.",
+      "type": "mandatory_keyword_match",
+      "mandatory_keywords": [],
+      "_comment_mandatory": "Leave empty [] to treat ALL tests as mandatory (strictest mode)."
+    },
+    {
+      "id": "R002",
+      "description": "If all mandatory tests pass but at least one optional test fails, outcome is APPROVED_WITH_OBS.",
+      "type": "optional_failure_downgrades_to_obs",
+      "enabled": true
+    },
+    {
+      "id": "R003",
+      "description": "A run with zero executed tests is always REJECTED.",
+      "type": "empty_run_rejected",
+      "enabled": true
+    }
+  ]
+}

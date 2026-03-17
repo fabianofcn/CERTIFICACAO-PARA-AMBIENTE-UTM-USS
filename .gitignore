@@ -1,0 +1,66 @@
+# ==============================================================================
+# BR-UTM Certifier — .gitignore
+# ==============================================================================
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+MANIFEST
+
+# ---- Virtual environment ----
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# ---- pytest / coverage ----
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ---- IDE ----
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ---- Output / generated files ----
+# Generated documents should NOT be committed — they are produced at runtime.
+output/
+
+# ---- Certificates / private keys — NUNCA versionar ----
+# Arquivos de certificado e chave privada são sigilosos.
+# O diretório certs/ contém apenas o certificado de TESTE autoassinado.
+# Se quiser incluí-lo para facilitar testes, remova as linhas abaixo.
+# Para produção, JAMAIS suba arquivos .p12 ou .pem com chave privada.
+certs/*.pem
+certs/*.p12
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- mypy ----
+.mypy_cache/
