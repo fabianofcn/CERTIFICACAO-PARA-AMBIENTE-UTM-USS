@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.12.3 on linux)" generated="2026-02-24T12:19:03.193943" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/home/nash/repos/uss-validator/validation/tests">
+<suite id="s1-s1" name="Flight Plan Creation Test" source="/home/nash/repos/uss-validator/validation/tests/flight_plan_creation_test.robot">
+<test id="s1-s1-t1" name="Flight Plan Creation Without Existing Conflict" line="11">
+<kw name="Setup Test" type="SETUP">
+<msg time="2026-02-24T12:19:03.381713" level="TRACE">Arguments: [  ]</msg>
+<kw name="Start Logging Service" owner="LoggingLibrary">
+<msg time="2026-02-24T12:19:03.382105" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:03.383497" level="DEBUG">Starting new HTTPS connection (1): api.sandbox.br-utm.org:443</msg>
+<msg time="2026-02-24T12:19:04.247807" level="DEBUG">https://api.sandbox.br-utm.org:443 "POST /interceptor/api/v1/bins HTTP/1.1" 200 84</msg>
+<msg time="2026-02-24T12:19:04.249455" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:04.271946" level="DEBUG">http://172.18.31.83:11001 "GET /routes/dss/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:04.273100" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:04.319373" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/c378617b-88ad-4f5a-8bce-5f147559a01b HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:04.320578" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:04.359594" level="DEBUG">http://172.18.31.83:11001 "GET /routes/token/plugins HTTP/1.1" 200 1572</msg>
+<msg time="2026-02-24T12:19:04.360440" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:04.387900" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/d4fe0de8-87dc-4ec5-b660-3e5e21380844 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:04.388564" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:04.399630" level="DEBUG">http://172.18.31.83:11001 "GET /routes/usskit/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:04.400322" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:04.420948" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/7260dbca-7bef-4022-8d4c-07f481012834 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:04.421661" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:04.434380" level="DEBUG">http://172.18.31.83:11001 "GET /routes/geoawareness/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:04.435094" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:04.454550" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/15d45cbc-1093-4b2f-b7e9-e6f97c621ab9 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:04.454924" level="TRACE">Return: None</msg>
+<status status="PASS" start="2026-02-24T12:19:03.382051" elapsed="1.072950"/>
+</kw>
+<msg time="2026-02-24T12:19:04.455092" level="TRACE">Return: None</msg>
+<doc>Starts the Logging Setup to verify the communication between the USS and the ECO-UTM systems</doc>
+<status status="PASS" start="2026-02-24T12:19:03.381554" elapsed="1.073594"/>
+</kw>
+<kw name="Given A valid flight plan is prepared" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:04.455467" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:04.457126" level="INFO">Flight Plan Payload Prepared</msg>
+<msg time="2026-02-24T12:19:04.459299" level="TRACE">Return: None</msg>
+<doc>Gherkin step: Given a valid flight plan is prepared.
+Generates the payload internally.</doc>
+<status status="PASS" start="2026-02-24T12:19:04.455391" elapsed="0.004012"/>
+</kw>
+<kw name="When The pilot submits the flight plan" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:04.459738" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:04.460579" level="DEBUG">Starting new HTTP connection (1): api.sandbox.br-utm.org:80</msg>
+<msg time="2026-02-24T12:19:08.959263" level="DEBUG">http://api.sandbox.br-utm.org:80 "PUT /usskit/flight_planning/flight_plans/789bcfbe-e11e-4557-aebe-5aed0b960544 HTTP/1.1" 200 142</msg>
+<msg time="2026-02-24T12:19:08.960009" level="DEBUG">Starting new HTTPS connection (1): api.sandbox.br-utm.org:443</msg>
+<msg time="2026-02-24T12:19:10.029842" level="DEBUG">https://api.sandbox.br-utm.org:443 "GET /interceptor/api/v1/bins/h58pz745/requests HTTP/1.1" 200 70870</msg>
+<msg time="2026-02-24T12:19:10.179498" level="TRACE">Return: None</msg>
+<doc>Gherkin step: When the pilot submits the flight plan.
+Sends the PUT request to the USS.</doc>
+<status status="PASS" start="2026-02-24T12:19:04.459665" elapsed="5.719978"/>
+</kw>
+<kw name="Then The USS checks for airspace availability" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:10.180728" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:10.187221" level="INFO">Airspace check sequence verified successfully</msg>
+<msg time="2026-02-24T12:19:10.187518" level="TRACE">Return: None</msg>
+<doc>Gherkin step: Then the USS checks for airspace availability.
+Verifies calls to DSS Query Ops and Constraints.</doc>
+<status status="PASS" start="2026-02-24T12:19:10.180578" elapsed="0.007070"/>
+</kw>
+<kw name="And The USS registers the operational intent" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:10.188276" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:10.189821" level="INFO">Operational intent registration sequence verified successfully</msg>
+<msg time="2026-02-24T12:19:10.189998" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And the USS registers the operational intent.
+Verifies call to DSS PUT Operational Intent.</doc>
+<status status="PASS" start="2026-02-24T12:19:10.188090" elapsed="0.002028"/>
+</kw>
+<kw name="And The USS notifies relevant subscribers" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:10.190768" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:10.191976" level="INFO">Subscriber notification sequence verified successfully</msg>
+<msg time="2026-02-24T12:19:10.192135" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And the USS notifies relevant subscribers.
+Verifies call to Peer USS Notify Subscriber IF there are subscribers.</doc>
+<status status="PASS" start="2026-02-24T12:19:10.190611" elapsed="0.001668"/>
+</kw>
+<kw name="And The pilot receives a success confirmation" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:10.192864" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:10.193046" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And the pilot receives a success confirmation.</doc>
+<status status="PASS" start="2026-02-24T12:19:10.192696" elapsed="0.000457"/>
+</kw>
+<kw name="And The operational intent is correctly stored" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:10.193711" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:10.194266" level="DEBUG">Using selector: EpollSelector</msg>
+<msg time="2026-02-24T12:19:10.289250" level="INFO">[HTTP REQUEST] GET http://api.sandbox.br-utm.org/usskit//uss/v1/operational_intents/789bcfbe-e11e-4557-aebe-5aed0b960544</msg>
+<msg time="2026-02-24T12:19:10.289452" level="DEBUG">Requesting token for audience: api.sandbox.br-utm.org, scope: utm.strategic_coordination</msg>
+<msg time="2026-02-24T12:19:10.289505" level="INFO">[HTTP REQUEST] GET http://api.sandbox.br-utm.org/token</msg>
+<msg time="2026-02-24T12:19:10.289539" level="INFO">[HTTP REQUEST HEADERS] None</msg>
+<msg time="2026-02-24T12:19:10.292291" level="DEBUG">connect_tcp.started host='api.sandbox.br-utm.org' port=80 local_address=None timeout=5.0 socket_options=None</msg>
+<msg time="2026-02-24T12:19:10.446395" level="DEBUG">connect_tcp.complete return_value=&lt;httpcore._backends.anyio.AnyIOStream object at 0x74482c844a70&gt;</msg>
+<msg time="2026-02-24T12:19:10.446789" level="DEBUG">send_request_headers.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:10.447137" level="DEBUG">send_request_headers.complete</msg>
+<msg time="2026-02-24T12:19:10.447216" level="DEBUG">send_request_body.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:10.447333" level="DEBUG">send_request_body.complete</msg>
+<msg time="2026-02-24T12:19:10.447392" level="DEBUG">receive_response_headers.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:10.903912" level="DEBUG">receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Server', b'nginx/1.24.0 (Ubuntu)'), (b'Date', b'Tue, 24 Feb 2026 15:19:08 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'664'), (b'Connection', b'keep-alive'), (b'correlation-id', b'6d610c21-675b-4aa0-9727-223c550bb71d'), (b'X-Kong-Upstream-Latency', b'9'), (b'X-Kong-Proxy-Latency', b'1'), (b'Via', b'kong/3.3.1')])</msg>
+<msg time="2026-02-24T12:19:10.904464" level="INFO">HTTP Request: GET http://api.sandbox.br-utm.org/token?intended_audience=api.sandbox.br-utm.org&amp;scope=utm.strategic_coordination&amp;apikey=brutm "HTTP/1.1 200 OK"</msg>
+<msg time="2026-02-24T12:19:10.904594" level="DEBUG">receive_response_body.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:10.904715" level="DEBUG">receive_response_body.complete</msg>
+<msg time="2026-02-24T12:19:10.904921" level="DEBUG">response_closed.started</msg>
+<msg time="2026-02-24T12:19:10.904998" level="DEBUG">response_closed.complete</msg>
+<msg time="2026-02-24T12:19:10.905162" level="INFO">[HTTP RESPONSE] GET http://api.sandbox.br-utm.org/token - 200</msg>
+<msg time="2026-02-24T12:19:10.905279" level="INFO">[HTTP RESPONSE BODY] {"access_token":"eyJhbGciOiJSUzI1NiIsImtpZCI6IkVBX05KZzRkOWxST3FSVkVJcG80czNSS3UtYz0iLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhcGkuc2FuZGJveC5ici11dG0ub3JnIiwiZXhwIjoxNzcxOTQ5NzEyLCJpYXQiOjE3NzE5NDYxMTIsImlzcyI6IklDRUEiLCJzY29wZSI6InV0bS5zdHJhdGVnaWNfY29vcmRpbmF0aW9uIiwic3ViIjoiYnJ1dG0ifQ.hVV_7NrbjQINSqdYRIie3JdSjtdAbcIDTIRtFP_odubccaW3jzneT8ljGf__pK5e0MuTNxdMrbRoE_CYuscCM97F6pqw494pl2GByvpdkviN9aDP04OCbakuaAg1R5qBoUTO-9l9Du4Ge7RiNzXmCwFBpK1kDp_csKW101PzEiubRDSLueCiyppvkDJk50UE6ifYPw9G_9horpmnttOL1MO8uweqZlyVN_a_cocm7zX6768jyQBeEF5zw-qGHBFmYvaQHQpQOlSEkCjCn7ak8Q2_a9CM1jMSjSLkC_6OeE1Ic0l0Fc2hdOhRywSX90d5JOC0Fo0PkepNUkkaKYtaOA","token_type":"Bearer","expires_in":3600}
+</msg>
+<msg time="2026-02-24T12:19:10.905338" level="DEBUG">Successfully refreshed token for audience: api.sandbox.br-utm.org, scope: utm.strategic_coordination</msg>
+<msg time="2026-02-24T12:19:10.905610" level="DEBUG">connect_tcp.started host='api.sandbox.br-utm.org' port=80 local_address=None timeout=5.0 socket_options=None</msg>
+<msg time="2026-02-24T12:19:11.057506" level="DEBUG">connect_tcp.complete return_value=&lt;httpcore._backends.anyio.AnyIOStream object at 0x74482c86e750&gt;</msg>
+<msg time="2026-02-24T12:19:11.058538" level="DEBUG">send_request_headers.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:11.059362" level="DEBUG">send_request_headers.complete</msg>
+<msg time="2026-02-24T12:19:11.059592" level="DEBUG">send_request_body.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:11.059917" level="DEBUG">send_request_body.complete</msg>
+<msg time="2026-02-24T12:19:11.060108" level="DEBUG">receive_response_headers.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:11.517982" level="DEBUG">receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Server', b'nginx/1.24.0 (Ubuntu)'), (b'Date', b'Tue, 24 Feb 2026 15:19:09 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'1040'), (b'Connection', b'keep-alive'), (b'x-correlation-id', b'e4e33c99-f310-4128-8ece-4559deb4b747'), (b'correlation-id', b'f5ffe345-8248-4115-a058-3bf85ab4da33'), (b'X-Kong-Upstream-Latency', b'10'), (b'X-Kong-Proxy-Latency', b'4'), (b'Via', b'kong/3.3.1')])</msg>
+<msg time="2026-02-24T12:19:11.518843" level="INFO">HTTP Request: GET http://api.sandbox.br-utm.org/usskit/uss/v1/operational_intents/789bcfbe-e11e-4557-aebe-5aed0b960544 "HTTP/1.1 200 OK"</msg>
+<msg time="2026-02-24T12:19:11.519314" level="DEBUG">receive_response_body.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:11.519803" level="DEBUG">receive_response_body.complete</msg>
+<msg time="2026-02-24T12:19:11.520539" level="DEBUG">response_closed.started</msg>
+<msg time="2026-02-24T12:19:11.520896" level="DEBUG">response_closed.complete</msg>
+<msg time="2026-02-24T12:19:11.521684" level="INFO">[HTTP RESPONSE] GET http://api.sandbox.br-utm.org/usskit//uss/v1/operational_intents/789bcfbe-e11e-4557-aebe-5aed0b960544 - 200</msg>
+<msg time="2026-02-24T12:19:11.522039" level="INFO">[HTTP RESPONSE BODY] {"operational_intent":{"reference":{"id":"789bcfbe-e11e-4557-aebe-5aed0b960544","flight_type":"","manager":"brutm","uss_availability":"Unknown","version":1,"state":"Accepted","ovn":"y22KtvOOhP20UPGIu-0yCvaj7yMMGtp.oYqpWSphM4c_","time_start":{"value":"2026-02-24T15:24:04.456000Z","format":"RFC3339"},"time_end":{"value":"2026-02-24T15:29:04.456000Z","format":"RFC3339"},"uss_base_url":"http://api.sandbox.br-utm.org/usskit","subscription_id":"75aeba46-b175-4e21-9ee7-47c492644576"},"details":{"volumes":[{"volume":{"outline_circle":null,"outline_polygon":{"vertices":[{"lng":-45.856326074526265,"lat":-23.252716988963996},{"lng":-45.856781002920826,"lat":-23.25327305987898},{"lng":-45.8558309655607,"lat":-23.253244315033356}]},"altitude_lower":{"value":650.0,"reference":"W84","units":"M"},"altitude_upper":{"value":750.0,"reference":"W84","units":"M"}},"time_start":{"value":"2026-02-24T15:24:04.456000Z","format":"RFC3339"},"time_end":{"value":"2026-02-24T15:29:04.456000Z","format":"RFC3339"}}],"off_nominal_volumes":[],"priority":0}}}</msg>
+<msg time="2026-02-24T12:19:11.522570" level="DEBUG">close.started</msg>
+<msg time="2026-02-24T12:19:11.522668" level="DEBUG">close.complete</msg>
+<msg time="2026-02-24T12:19:11.523001" level="INFO">Operational intent details verified successfully</msg>
+<msg time="2026-02-24T12:19:11.523065" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And the operational intent is correctly stored.</doc>
+<status status="PASS" start="2026-02-24T12:19:10.193569" elapsed="1.329529"/>
+</kw>
+<doc>Verifies that the USS correctly handles a flight plan submission
+when there are no airspace conflicts in the requested area.</doc>
+<status status="PASS" start="2026-02-24T12:19:03.380639" elapsed="8.142636"/>
+</test>
+<test id="s1-s1-t2" name="Flight Plan Creation With Existing Constraint" line="22">
+<kw name="Setup Test" type="SETUP">
+<msg time="2026-02-24T12:19:11.524040" level="TRACE">Arguments: [  ]</msg>
+<kw name="Start Logging Service" owner="LoggingLibrary">
+<msg time="2026-02-24T12:19:11.524155" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:11.524738" level="DEBUG">Starting new HTTPS connection (1): api.sandbox.br-utm.org:443</msg>
+<msg time="2026-02-24T12:19:12.339423" level="DEBUG">https://api.sandbox.br-utm.org:443 "POST /interceptor/api/v1/bins HTTP/1.1" 200 83</msg>
+<msg time="2026-02-24T12:19:12.343772" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:12.354056" level="DEBUG">http://172.18.31.83:11001 "GET /routes/dss/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:12.354807" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:12.372764" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/c378617b-88ad-4f5a-8bce-5f147559a01b HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:12.373673" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:12.383784" level="DEBUG">http://172.18.31.83:11001 "GET /routes/token/plugins HTTP/1.1" 200 1572</msg>
+<msg time="2026-02-24T12:19:12.385062" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:12.401370" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/d4fe0de8-87dc-4ec5-b660-3e5e21380844 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:12.404068" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:12.414956" level="DEBUG">http://172.18.31.83:11001 "GET /routes/usskit/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:12.418151" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:12.434495" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/7260dbca-7bef-4022-8d4c-07f481012834 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:12.437434" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:12.447413" level="DEBUG">http://172.18.31.83:11001 "GET /routes/geoawareness/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:12.448105" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:12.463073" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/15d45cbc-1093-4b2f-b7e9-e6f97c621ab9 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:12.463384" level="TRACE">Return: None</msg>
+<status status="PASS" start="2026-02-24T12:19:11.524120" elapsed="0.939314"/>
+</kw>
+<msg time="2026-02-24T12:19:12.463497" level="TRACE">Return: None</msg>
+<doc>Starts the Logging Setup to verify the communication between the USS and the ECO-UTM systems</doc>
+<status status="PASS" start="2026-02-24T12:19:11.523924" elapsed="0.939605"/>
+</kw>
+<kw name="Given A valid flight plan is prepared" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:12.463765" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:12.464981" level="INFO">Flight Plan Payload Prepared</msg>
+<msg time="2026-02-24T12:19:12.465031" level="TRACE">Return: None</msg>
+<doc>Gherkin step: Given a valid flight plan is prepared.
+Generates the payload internally.</doc>
+<status status="PASS" start="2026-02-24T12:19:12.463704" elapsed="0.001373"/>
+</kw>
+<kw name="And An existing constraint is present in the area" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:12.465309" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:12.465360" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And an existing constraint is present in the area.
+Sets up a pre-existing constraint in the requested airspace area.</doc>
+<status status="PASS" start="2026-02-24T12:19:12.465256" elapsed="0.000135"/>
+</kw>
+<kw name="When The pilot submits the flight plan" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:12.465624" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:12.466356" level="DEBUG">Starting new HTTP connection (1): api.sandbox.br-utm.org:80</msg>
+<msg time="2026-02-24T12:19:16.744172" level="DEBUG">http://api.sandbox.br-utm.org:80 "PUT /usskit/flight_planning/flight_plans/e4ab0fa4-b773-45a8-9e15-0178ab561299 HTTP/1.1" 200 142</msg>
+<msg time="2026-02-24T12:19:16.747305" level="DEBUG">Starting new HTTPS connection (1): api.sandbox.br-utm.org:443</msg>
+<msg time="2026-02-24T12:19:17.822814" level="DEBUG">https://api.sandbox.br-utm.org:443 "GET /interceptor/api/v1/bins/1glez1jm/requests HTTP/1.1" 200 53061</msg>
+<msg time="2026-02-24T12:19:17.975789" level="TRACE">Return: None</msg>
+<doc>Gherkin step: When the pilot submits the flight plan.
+Sends the PUT request to the USS.</doc>
+<status status="PASS" start="2026-02-24T12:19:12.465564" elapsed="5.510308"/>
+</kw>
+<kw name="And The USS checks for airspace availability" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:17.976360" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:17.977016" level="INFO">Airspace check sequence verified successfully</msg>
+<msg time="2026-02-24T12:19:17.977091" level="TRACE">Return: None</msg>
+<doc>Gherkin step: Then the USS checks for airspace availability.
+Verifies calls to DSS Query Ops and Constraints.</doc>
+<status status="PASS" start="2026-02-24T12:19:17.976314" elapsed="0.000807"/>
+</kw>
+<kw name="Then The USS retrieves the constraint details" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:17.977317" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:17.977349" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And the USS retrieves the constraint details.
+Verifies that the USS fetched details for the constraint found in the area.</doc>
+<status status="PASS" start="2026-02-24T12:19:17.977280" elapsed="0.000093"/>
+</kw>
+<kw name="And The USS does not register the operational intent" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:17.977511" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:17.977543" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And the USS does not register the operational intent.
+Verifies that no PUT to the DSS for operational intent registration was made.</doc>
+<status status="PASS" start="2026-02-24T12:19:17.977478" elapsed="0.000089"/>
+</kw>
+<doc>Verifies that the USS correctly handles a flight plan submission
+when there are one existing constraint in the requested area.</doc>
+<status status="PASS" start="2026-02-24T12:19:11.523533" elapsed="6.454137"/>
+</test>
+<test id="s1-s1-t3" name="Flight Plan Creation With Existing Constraint Nearby" line="32">
+<kw name="Setup Test" type="SETUP">
+<msg time="2026-02-24T12:19:17.978291" level="TRACE">Arguments: [  ]</msg>
+<kw name="Start Logging Service" owner="LoggingLibrary">
+<msg time="2026-02-24T12:19:17.978397" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:17.978892" level="DEBUG">Starting new HTTPS connection (1): api.sandbox.br-utm.org:443</msg>
+<msg time="2026-02-24T12:19:18.789770" level="DEBUG">https://api.sandbox.br-utm.org:443 "POST /interceptor/api/v1/bins HTTP/1.1" 200 84</msg>
+<msg time="2026-02-24T12:19:18.794674" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:18.807020" level="DEBUG">http://172.18.31.83:11001 "GET /routes/dss/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:18.807711" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:18.826257" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/c378617b-88ad-4f5a-8bce-5f147559a01b HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:18.827116" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:18.845889" level="DEBUG">http://172.18.31.83:11001 "GET /routes/token/plugins HTTP/1.1" 200 1572</msg>
+<msg time="2026-02-24T12:19:18.849036" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:18.870552" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/d4fe0de8-87dc-4ec5-b660-3e5e21380844 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:18.873543" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:18.886218" level="DEBUG">http://172.18.31.83:11001 "GET /routes/usskit/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:18.886879" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:18.908199" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/7260dbca-7bef-4022-8d4c-07f481012834 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:18.908818" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:18.922265" level="DEBUG">http://172.18.31.83:11001 "GET /routes/geoawareness/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:18.923070" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:18.948182" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/15d45cbc-1093-4b2f-b7e9-e6f97c621ab9 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:18.949274" level="TRACE">Return: None</msg>
+<status status="PASS" start="2026-02-24T12:19:17.978364" elapsed="0.971101"/>
+</kw>
+<msg time="2026-02-24T12:19:18.949684" level="TRACE">Return: None</msg>
+<doc>Starts the Logging Setup to verify the communication between the USS and the ECO-UTM systems</doc>
+<status status="PASS" start="2026-02-24T12:19:17.978193" elapsed="0.971689"/>
+</kw>
+<kw name="Given A valid flight plan is prepared" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:18.950938" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:18.957085" level="INFO">Flight Plan Payload Prepared</msg>
+<msg time="2026-02-24T12:19:18.957379" level="TRACE">Return: None</msg>
+<doc>Gherkin step: Given a valid flight plan is prepared.
+Generates the payload internally.</doc>
+<status status="PASS" start="2026-02-24T12:19:18.950606" elapsed="0.007003"/>
+</kw>
+<kw name="And An existing constraint is present in the area" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:18.958735" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:18.958929" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And an existing constraint is present in the area.
+Sets up a pre-existing constraint in the requested airspace area.</doc>
+<status status="PASS" start="2026-02-24T12:19:18.958460" elapsed="0.000604"/>
+</kw>
+<kw name="When The pilot submits the flight plan" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:18.959814" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:18.962410" level="DEBUG">Starting new HTTP connection (1): api.sandbox.br-utm.org:80</msg>
+<msg time="2026-02-24T12:19:23.282475" level="DEBUG">http://api.sandbox.br-utm.org:80 "PUT /usskit/flight_planning/flight_plans/9e1eda0c-6e4c-4325-9a61-92608278f05c HTTP/1.1" 200 142</msg>
+<msg time="2026-02-24T12:19:23.283429" level="DEBUG">Starting new HTTPS connection (1): api.sandbox.br-utm.org:443</msg>
+<msg time="2026-02-24T12:19:24.368922" level="DEBUG">https://api.sandbox.br-utm.org:443 "GET /interceptor/api/v1/bins/9cdzu6c1/requests HTTP/1.1" 200 184865</msg>
+<msg time="2026-02-24T12:19:24.814445" level="TRACE">Return: None</msg>
+<doc>Gherkin step: When the pilot submits the flight plan.
+Sends the PUT request to the USS.</doc>
+<status status="PASS" start="2026-02-24T12:19:18.959632" elapsed="5.855047"/>
+</kw>
+<kw name="And The USS checks for airspace availability" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:24.815602" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:24.823547" level="INFO">Airspace check sequence verified successfully</msg>
+<msg time="2026-02-24T12:19:24.823665" level="TRACE">Return: None</msg>
+<doc>Gherkin step: Then the USS checks for airspace availability.
+Verifies calls to DSS Query Ops and Constraints.</doc>
+<status status="PASS" start="2026-02-24T12:19:24.815398" elapsed="0.008299"/>
+</kw>
+<kw name="Then The USS retrieves the constraint details" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:24.823886" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:24.823920" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And the USS retrieves the constraint details.
+Verifies that the USS fetched details for the constraint found in the area.</doc>
+<status status="PASS" start="2026-02-24T12:19:24.823844" elapsed="0.000100"/>
+</kw>
+<kw name="And The USS registers the operational intent" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:24.824065" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:24.824500" level="INFO">Operational intent registration sequence verified successfully</msg>
+<msg time="2026-02-24T12:19:24.824550" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And the USS registers the operational intent.
+Verifies call to DSS PUT Operational Intent.</doc>
+<status status="PASS" start="2026-02-24T12:19:24.824034" elapsed="0.000543"/>
+</kw>
+<kw name="And The USS notifies relevant subscribers" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:24.824709" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:24.824931" level="INFO">Subscriber notification sequence verified successfully</msg>
+<msg time="2026-02-24T12:19:24.824966" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And the USS notifies relevant subscribers.
+Verifies call to Peer USS Notify Subscriber IF there are subscribers.</doc>
+<status status="PASS" start="2026-02-24T12:19:24.824675" elapsed="0.000318"/>
+</kw>
+<kw name="And The operational intent is correctly stored" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:24.825122" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:24.865918" level="INFO">[HTTP REQUEST] GET http://api.sandbox.br-utm.org/usskit//uss/v1/operational_intents/9e1eda0c-6e4c-4325-9a61-92608278f05c</msg>
+<msg time="2026-02-24T12:19:24.866106" level="DEBUG">Requesting token for audience: api.sandbox.br-utm.org, scope: utm.strategic_coordination</msg>
+<msg time="2026-02-24T12:19:24.866151" level="INFO">[HTTP REQUEST] GET http://api.sandbox.br-utm.org/token</msg>
+<msg time="2026-02-24T12:19:24.866192" level="INFO">[HTTP REQUEST HEADERS] None</msg>
+<msg time="2026-02-24T12:19:24.866636" level="DEBUG">connect_tcp.started host='api.sandbox.br-utm.org' port=80 local_address=None timeout=5.0 socket_options=None</msg>
+<msg time="2026-02-24T12:19:25.025666" level="DEBUG">connect_tcp.complete return_value=&lt;httpcore._backends.anyio.AnyIOStream object at 0x74482c817c50&gt;</msg>
+<msg time="2026-02-24T12:19:25.026636" level="DEBUG">send_request_headers.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:25.027380" level="DEBUG">send_request_headers.complete</msg>
+<msg time="2026-02-24T12:19:25.027607" level="DEBUG">send_request_body.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:25.027927" level="DEBUG">send_request_body.complete</msg>
+<msg time="2026-02-24T12:19:25.028125" level="DEBUG">receive_response_headers.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:25.484075" level="DEBUG">receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Server', b'nginx/1.24.0 (Ubuntu)'), (b'Date', b'Tue, 24 Feb 2026 15:19:22 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'664'), (b'Connection', b'keep-alive'), (b'correlation-id', b'd691d349-6e7f-43dd-9481-5b6abcf371a6'), (b'X-Kong-Upstream-Latency', b'10'), (b'X-Kong-Proxy-Latency', b'1'), (b'Via', b'kong/3.3.1')])</msg>
+<msg time="2026-02-24T12:19:25.484830" level="INFO">HTTP Request: GET http://api.sandbox.br-utm.org/token?intended_audience=api.sandbox.br-utm.org&amp;scope=utm.strategic_coordination&amp;apikey=brutm "HTTP/1.1 200 OK"</msg>
+<msg time="2026-02-24T12:19:25.485223" level="DEBUG">receive_response_body.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:25.485601" level="DEBUG">receive_response_body.complete</msg>
+<msg time="2026-02-24T12:19:25.486302" level="DEBUG">response_closed.started</msg>
+<msg time="2026-02-24T12:19:25.486677" level="DEBUG">response_closed.complete</msg>
+<msg time="2026-02-24T12:19:25.487433" level="INFO">[HTTP RESPONSE] GET http://api.sandbox.br-utm.org/token - 200</msg>
+<msg time="2026-02-24T12:19:25.487753" level="INFO">[HTTP RESPONSE BODY] {"access_token":"eyJhbGciOiJSUzI1NiIsImtpZCI6IkVBX05KZzRkOWxST3FSVkVJcG80czNSS3UtYz0iLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJhcGkuc2FuZGJveC5ici11dG0ub3JnIiwiZXhwIjoxNzcxOTQ5NzI2LCJpYXQiOjE3NzE5NDYxMjYsImlzcyI6IklDRUEiLCJzY29wZSI6InV0bS5zdHJhdGVnaWNfY29vcmRpbmF0aW9uIiwic3ViIjoiYnJ1dG0ifQ.Q1saHPPSn_4o27G3IUUUMAyOYd2jKyNFcqcZBUM6ScU29VeJLg_Rc1MH0rt_ZenTqCxmtyAkulqhy95IwXz8F8INTIueWU9dr7ItjIW_VirLIBP76gRciLomq-XrR0CwlyK38q6BKwLM-_r1Z7OE_hcRA3F-h1-ZzLkb2qN-hOYNGu4Apq3GOa3nFx48MGWID4j3X9OWlvgVfIER6ky5a9XkbsX3T2TOkaLXljNUkQ68j2e-sAyvQTBmRMXUrX5YMpaYIczYOT4prUd3WgRqZZVUB62E2txCf1h_UD3oJmtPLUQqBEz9_AGiNrY9NGU1LVg-9d2svP8PeCi5sf-qJw","token_type":"Bearer","expires_in":3600}
+</msg>
+<msg time="2026-02-24T12:19:25.488025" level="DEBUG">Successfully refreshed token for audience: api.sandbox.br-utm.org, scope: utm.strategic_coordination</msg>
+<msg time="2026-02-24T12:19:25.488737" level="DEBUG">connect_tcp.started host='api.sandbox.br-utm.org' port=80 local_address=None timeout=5.0 socket_options=None</msg>
+<msg time="2026-02-24T12:19:25.643353" level="DEBUG">connect_tcp.complete return_value=&lt;httpcore._backends.anyio.AnyIOStream object at 0x74482c8c0a70&gt;</msg>
+<msg time="2026-02-24T12:19:25.644314" level="DEBUG">send_request_headers.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:25.645046" level="DEBUG">send_request_headers.complete</msg>
+<msg time="2026-02-24T12:19:25.645432" level="DEBUG">send_request_body.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:25.645825" level="DEBUG">send_request_body.complete</msg>
+<msg time="2026-02-24T12:19:25.646035" level="DEBUG">receive_response_headers.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:26.106096" level="DEBUG">receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Server', b'nginx/1.24.0 (Ubuntu)'), (b'Date', b'Tue, 24 Feb 2026 15:19:23 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'1040'), (b'Connection', b'keep-alive'), (b'x-correlation-id', b'34e40ed1-ec91-4f03-b609-641294cbf0bb'), (b'correlation-id', b'5c98790c-52c0-4ab4-aa77-3467dbb21931'), (b'X-Kong-Upstream-Latency', b'10'), (b'X-Kong-Proxy-Latency', b'5'), (b'Via', b'kong/3.3.1')])</msg>
+<msg time="2026-02-24T12:19:26.106933" level="INFO">HTTP Request: GET http://api.sandbox.br-utm.org/usskit/uss/v1/operational_intents/9e1eda0c-6e4c-4325-9a61-92608278f05c "HTTP/1.1 200 OK"</msg>
+<msg time="2026-02-24T12:19:26.107318" level="DEBUG">receive_response_body.started request=&lt;Request [b'GET']&gt;</msg>
+<msg time="2026-02-24T12:19:26.107702" level="DEBUG">receive_response_body.complete</msg>
+<msg time="2026-02-24T12:19:26.108405" level="DEBUG">response_closed.started</msg>
+<msg time="2026-02-24T12:19:26.108752" level="DEBUG">response_closed.complete</msg>
+<msg time="2026-02-24T12:19:26.109513" level="INFO">[HTTP RESPONSE] GET http://api.sandbox.br-utm.org/usskit//uss/v1/operational_intents/9e1eda0c-6e4c-4325-9a61-92608278f05c - 200</msg>
+<msg time="2026-02-24T12:19:26.109830" level="INFO">[HTTP RESPONSE BODY] {"operational_intent":{"reference":{"id":"9e1eda0c-6e4c-4325-9a61-92608278f05c","flight_type":"","manager":"brutm","uss_availability":"Unknown","version":1,"state":"Accepted","ovn":"yqQrsQ4VN5S2aDkWNrMre-G4DVYriyqf2RL2574C2ro_","time_start":{"value":"2026-02-24T15:24:18.956000Z","format":"RFC3339"},"time_end":{"value":"2026-02-24T15:29:18.956000Z","format":"RFC3339"},"uss_base_url":"http://api.sandbox.br-utm.org/usskit","subscription_id":"7c8145b0-f7dd-4608-8fac-9aafe1163630"},"details":{"volumes":[{"volume":{"outline_circle":null,"outline_polygon":{"vertices":[{"lng":-45.856326074526265,"lat":-23.252716988963996},{"lng":-45.856781002920826,"lat":-23.25327305987898},{"lng":-45.8558309655607,"lat":-23.253244315033356}]},"altitude_lower":{"value":650.0,"reference":"W84","units":"M"},"altitude_upper":{"value":750.0,"reference":"W84","units":"M"}},"time_start":{"value":"2026-02-24T15:24:18.956000Z","format":"RFC3339"},"time_end":{"value":"2026-02-24T15:29:18.956000Z","format":"RFC3339"}}],"off_nominal_volumes":[],"priority":0}}}</msg>
+<msg time="2026-02-24T12:19:26.110427" level="DEBUG">close.started</msg>
+<msg time="2026-02-24T12:19:26.110677" level="DEBUG">close.complete</msg>
+<msg time="2026-02-24T12:19:26.110891" level="INFO">Operational intent details verified successfully</msg>
+<msg time="2026-02-24T12:19:26.110954" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And the operational intent is correctly stored.</doc>
+<status status="PASS" start="2026-02-24T12:19:24.825088" elapsed="1.285898"/>
+</kw>
+<doc>Verifies that the USS correctly handles a flight plan submission
+when there are one existing constraint nearby in the requested area.</doc>
+<status status="PASS" start="2026-02-24T12:19:17.977830" elapsed="8.133287"/>
+</test>
+<test id="s1-s1-t4" name="Flight Plan Creation With Existing Lower Priority Flight Plan" line="44">
+<kw name="Setup Test" type="SETUP">
+<msg time="2026-02-24T12:19:26.111779" level="TRACE">Arguments: [  ]</msg>
+<kw name="Start Logging Service" owner="LoggingLibrary">
+<msg time="2026-02-24T12:19:26.111883" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:26.112390" level="DEBUG">Starting new HTTPS connection (1): api.sandbox.br-utm.org:443</msg>
+<msg time="2026-02-24T12:19:26.934514" level="DEBUG">https://api.sandbox.br-utm.org:443 "POST /interceptor/api/v1/bins HTTP/1.1" 200 84</msg>
+<msg time="2026-02-24T12:19:26.940130" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:26.953380" level="DEBUG">http://172.18.31.83:11001 "GET /routes/dss/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:26.956435" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:26.979624" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/c378617b-88ad-4f5a-8bce-5f147559a01b HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:26.982418" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:26.996723" level="DEBUG">http://172.18.31.83:11001 "GET /routes/token/plugins HTTP/1.1" 200 1572</msg>
+<msg time="2026-02-24T12:19:26.999828" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:27.019688" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/d4fe0de8-87dc-4ec5-b660-3e5e21380844 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:27.022475" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:27.035363" level="DEBUG">http://172.18.31.83:11001 "GET /routes/usskit/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:27.038391" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:27.058764" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/7260dbca-7bef-4022-8d4c-07f481012834 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:27.061301" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:27.074978" level="DEBUG">http://172.18.31.83:11001 "GET /routes/geoawareness/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:27.077410" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:27.100370" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/15d45cbc-1093-4b2f-b7e9-e6f97c621ab9 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:27.101408" level="TRACE">Return: None</msg>
+<status status="PASS" start="2026-02-24T12:19:26.111852" elapsed="0.989760"/>
+</kw>
+<msg time="2026-02-24T12:19:27.101809" level="TRACE">Return: None</msg>
+<doc>Starts the Logging Setup to verify the communication between the USS and the ECO-UTM systems</doc>
+<status status="PASS" start="2026-02-24T12:19:26.111683" elapsed="0.990263"/>
+</kw>
+<kw name="Given A valid flight plan is prepared" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:27.102752" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:27.108158" level="INFO">Flight Plan Payload Prepared</msg>
+<msg time="2026-02-24T12:19:27.108345" level="TRACE">Return: None</msg>
+<doc>Gherkin step: Given a valid flight plan is prepared.
+Generates the payload internally.</doc>
+<status status="PASS" start="2026-02-24T12:19:27.102554" elapsed="0.005922"/>
+</kw>
+<kw name="And An existing flight plan with lower priority is present in the area" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:27.109172" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:27.109350" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And an existing flight plan with lower priority is present in the area.
+Sets up a pre-existing lower-priority operational intent in the airspace area.</doc>
+<status status="PASS" start="2026-02-24T12:19:27.108991" elapsed="0.000473"/>
+</kw>
+<kw name="When The pilot submits the flight plan" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:27.110050" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:27.112342" level="DEBUG">Starting new HTTP connection (1): api.sandbox.br-utm.org:80</msg>
+<msg time="2026-02-24T12:19:31.710669" level="DEBUG">http://api.sandbox.br-utm.org:80 "PUT /usskit/flight_planning/flight_plans/4b4cb0e9-7650-44a4-a40b-cdd426a9a73f HTTP/1.1" 200 142</msg>
+<msg time="2026-02-24T12:19:31.713597" level="DEBUG">Starting new HTTPS connection (1): api.sandbox.br-utm.org:443</msg>
+<msg time="2026-02-24T12:19:34.371484" level="DEBUG">https://api.sandbox.br-utm.org:443 "GET /interceptor/api/v1/bins/bv4l7cdv/requests HTTP/1.1" 404 26</msg>
+<msg time="2026-02-24T12:19:34.372576" level="FAIL">HTTPError: 404 Client Error: NOT FOUND for url: https://api.sandbox.br-utm.org/interceptor/api/v1/bins/bv4l7cdv/requests</msg>
+<msg time="2026-02-24T12:19:34.384037" level="DEBUG">Traceback (most recent call last):
+  File "/home/nash/repos/uss-validator/validation/resources/FlightPlanLibrary.py", line 171, in submit_flight_plan
+    self._load_logged_requests()
+  File "/home/nash/repos/uss-validator/validation/resources/FlightPlanLibrary.py", line 175, in _load_logged_requests
+    self.requests = logging_lib.get_requests()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nash/repos/uss-validator/validation/resources/LoggingLibrary.py", line 87, in get_requests
+    response.raise_for_status()
+  File "/home/nash/repos/uss-validator/validation/.venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: NOT FOUND for url: https://api.sandbox.br-utm.org/interceptor/api/v1/bins/bv4l7cdv/requests</msg>
+<doc>Gherkin step: When the pilot submits the flight plan.
+Sends the PUT request to the USS.</doc>
+<status status="FAIL" start="2026-02-24T12:19:27.109896" elapsed="7.274337">HTTPError: 404 Client Error: NOT FOUND for url: https://api.sandbox.br-utm.org/interceptor/api/v1/bins/bv4l7cdv/requests</status>
+</kw>
+<kw name="And The USS checks for airspace availability" owner="FlightPlanLibrary">
+<doc>Gherkin step: Then the USS checks for airspace availability.
+Verifies calls to DSS Query Ops and Constraints.</doc>
+<status status="NOT RUN" start="2026-02-24T12:19:34.384900" elapsed="0.000091"/>
+</kw>
+<kw name="Then The USS retrieves the operational intent details" owner="FlightPlanLibrary">
+<doc>Gherkin step: And the USS retrieves the operational intent details.
+Verifies that the USS fetched details for the conflicting operational intent found.</doc>
+<status status="NOT RUN" start="2026-02-24T12:19:34.385482" elapsed="0.000079"/>
+</kw>
+<kw name="And The USS registers the operational intent" owner="FlightPlanLibrary">
+<doc>Gherkin step: And the USS registers the operational intent.
+Verifies call to DSS PUT Operational Intent.</doc>
+<status status="NOT RUN" start="2026-02-24T12:19:34.385991" elapsed="0.000074"/>
+</kw>
+<kw name="And The USS notifies relevant subscribers" owner="FlightPlanLibrary">
+<doc>Gherkin step: And the USS notifies relevant subscribers.
+Verifies call to Peer USS Notify Subscriber IF there are subscribers.</doc>
+<status status="NOT RUN" start="2026-02-24T12:19:34.386511" elapsed="0.000073"/>
+</kw>
+<kw name="And The operational intent is correctly stored" owner="FlightPlanLibrary">
+<doc>Gherkin step: And the operational intent is correctly stored.</doc>
+<status status="NOT RUN" start="2026-02-24T12:19:34.386998" elapsed="0.000069"/>
+</kw>
+<doc>Verifies that the USS correctly handles a flight plan submission
+when there are one existing flight plan with lower priority.</doc>
+<status status="FAIL" start="2026-02-24T12:19:26.111316" elapsed="8.276555">HTTPError: 404 Client Error: NOT FOUND for url: https://api.sandbox.br-utm.org/interceptor/api/v1/bins/bv4l7cdv/requests</status>
+</test>
+<test id="s1-s1-t5" name="Flight Plan Creation With Existing Higher Or Equal Priority Flight Plan" line="56">
+<kw name="Setup Test" type="SETUP">
+<msg time="2026-02-24T12:19:34.391795" level="TRACE">Arguments: [  ]</msg>
+<kw name="Start Logging Service" owner="LoggingLibrary">
+<msg time="2026-02-24T12:19:34.392423" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:34.409335" level="DEBUG">Starting new HTTPS connection (1): api.sandbox.br-utm.org:443</msg>
+<msg time="2026-02-24T12:19:35.249048" level="DEBUG">https://api.sandbox.br-utm.org:443 "POST /interceptor/api/v1/bins HTTP/1.1" 200 83</msg>
+<msg time="2026-02-24T12:19:35.254093" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:35.267767" level="DEBUG">http://172.18.31.83:11001 "GET /routes/dss/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:35.270861" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:35.291830" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/c378617b-88ad-4f5a-8bce-5f147559a01b HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:35.294649" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:35.306293" level="DEBUG">http://172.18.31.83:11001 "GET /routes/token/plugins HTTP/1.1" 200 1572</msg>
+<msg time="2026-02-24T12:19:35.309640" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:35.327866" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/d4fe0de8-87dc-4ec5-b660-3e5e21380844 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:35.330860" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:35.341654" level="DEBUG">http://172.18.31.83:11001 "GET /routes/usskit/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:35.344912" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:35.362309" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/7260dbca-7bef-4022-8d4c-07f481012834 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:35.365314" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:35.375694" level="DEBUG">http://172.18.31.83:11001 "GET /routes/geoawareness/plugins HTTP/1.1" 200 812</msg>
+<msg time="2026-02-24T12:19:35.378912" level="DEBUG">Starting new HTTP connection (1): 172.18.31.83:11001</msg>
+<msg time="2026-02-24T12:19:35.394165" level="DEBUG">http://172.18.31.83:11001 "PATCH /plugins/15d45cbc-1093-4b2f-b7e9-e6f97c621ab9 HTTP/1.1" 200 789</msg>
+<msg time="2026-02-24T12:19:35.395288" level="TRACE">Return: None</msg>
+<status status="PASS" start="2026-02-24T12:19:34.392181" elapsed="1.003345"/>
+</kw>
+<msg time="2026-02-24T12:19:35.395938" level="TRACE">Return: None</msg>
+<doc>Starts the Logging Setup to verify the communication between the USS and the ECO-UTM systems</doc>
+<status status="PASS" start="2026-02-24T12:19:34.391010" elapsed="1.005267"/>
+</kw>
+<kw name="Given A valid flight plan is prepared" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:35.397124" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:35.402826" level="INFO">Flight Plan Payload Prepared</msg>
+<msg time="2026-02-24T12:19:35.403074" level="TRACE">Return: None</msg>
+<doc>Gherkin step: Given a valid flight plan is prepared.
+Generates the payload internally.</doc>
+<status status="PASS" start="2026-02-24T12:19:35.396925" elapsed="0.006350"/>
+</kw>
+<kw name="And An existing flight plan with higher or equal priority is present in the area" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:35.404079" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:35.404291" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And an existing flight plan with higher or equal priority is present in the area.
+Sets up a pre-existing higher-or-equal-priority operational intent in the airspace area.</doc>
+<status status="PASS" start="2026-02-24T12:19:35.403869" elapsed="0.000557"/>
+</kw>
+<kw name="When The pilot submits the flight plan" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:35.405381" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:35.408114" level="DEBUG">Starting new HTTP connection (1): api.sandbox.br-utm.org:80</msg>
+<msg time="2026-02-24T12:19:40.215442" level="DEBUG">http://api.sandbox.br-utm.org:80 "PUT /usskit/flight_planning/flight_plans/d08dcd61-89a4-4b30-b5c7-f187e0e50347 HTTP/1.1" 200 142</msg>
+<msg time="2026-02-24T12:19:40.216102" level="DEBUG">Starting new HTTPS connection (1): api.sandbox.br-utm.org:443</msg>
+<msg time="2026-02-24T12:19:41.329022" level="DEBUG">https://api.sandbox.br-utm.org:443 "GET /interceptor/api/v1/bins/hds89xqo/requests HTTP/1.1" 200 58548</msg>
+<msg time="2026-02-24T12:19:41.480170" level="TRACE">Return: None</msg>
+<doc>Gherkin step: When the pilot submits the flight plan.
+Sends the PUT request to the USS.</doc>
+<status status="PASS" start="2026-02-24T12:19:35.405111" elapsed="6.075343"/>
+</kw>
+<kw name="And The USS checks for airspace availability" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:41.481388" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:41.484049" level="INFO">Airspace check sequence verified successfully</msg>
+<msg time="2026-02-24T12:19:41.484419" level="TRACE">Return: None</msg>
+<doc>Gherkin step: Then the USS checks for airspace availability.
+Verifies calls to DSS Query Ops and Constraints.</doc>
+<status status="PASS" start="2026-02-24T12:19:41.481146" elapsed="0.003434"/>
+</kw>
+<kw name="Then The USS does not register the operational intent" owner="FlightPlanLibrary">
+<msg time="2026-02-24T12:19:41.485330" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-02-24T12:19:41.485507" level="TRACE">Return: None</msg>
+<doc>Gherkin step: And the USS does not register the operational intent.
+Verifies that no PUT to the DSS for operational intent registration was made.</doc>
+<status status="PASS" start="2026-02-24T12:19:41.485105" elapsed="0.000532"/>
+</kw>
+<doc>Verifies that the USS correctly handles a flight plan submission
+when there are one existing flight plan with higher or equal priority.</doc>
+<status status="PASS" start="2026-02-24T12:19:34.389059" elapsed="7.097072"/>
+</test>
+<status status="FAIL" start="2026-02-24T12:19:03.217460" elapsed="38.270125"/>
+</suite>
+<status status="FAIL" start="2026-02-24T12:19:03.194737" elapsed="38.294742"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="4" fail="1" skip="0">Tests</stat>
+<stat name="Flight Plan Creation Test" id="s1-s1" pass="4" fail="1" skip="0">Tests.Flight Plan Creation Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

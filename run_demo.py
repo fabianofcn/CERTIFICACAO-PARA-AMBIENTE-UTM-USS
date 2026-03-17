@@ -25,10 +25,11 @@ sys.path.insert(0, str(Path(__file__).parent))
 from app.main import generate
 
 # ---- Path to the sample Robot Framework output ----
-# Adjust this path if your output.xml is in a different location.
-XML_PATH = Path(
-    "/home/fabianofcn/Downloads/br_utm_certifier_prompt/output.xml"
-)
+# The file lives inside the project at input/output.xml so the demo
+# works on any machine without editing this script.
+# To use a different file, pass --xml on the CLI instead:
+#   python -m app.cli --xml /caminho/para/seu/output.xml ...
+XML_PATH = Path(__file__).parent / "input" / "output.xml"
 
 # ---- USS metadata for the demo certificate ----
 USS_NOME    = "Demo USS Provider Ltda"

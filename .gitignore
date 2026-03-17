@@ -47,6 +47,11 @@ htmlcov/
 # Generated documents should NOT be committed — they are produced at runtime.
 output/
 
+# ---- Input / sample XML ----
+# The input/ folder is versioned so the demo works out of the box.
+# To exclude your own XML files from commits, uncomment the line below:
+# input/*.xml
+
 # ---- Certificates / private keys — NUNCA versionar ----
 # Arquivos de certificado e chave privada são sigilosos.
 # O diretório certs/ contém apenas o certificado de TESTE autoassinado.
