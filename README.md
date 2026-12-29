@@ -347,3 +347,31 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 This project is developed under the BR-UTM institutional framework.  
 All generated documents carry the BR-UTM institutional branding and are intended for official regulatory use.
+
+---
+
+## Documentation (Wiki)
+
+Extended documentation (overview, installation, usage, architecture, decision engine, digital signature, tests, troubleshooting) is maintained in the project [Wiki](https://github.com/fabianofcn/br-utm-certifier/wiki).
+
+## Citation
+
+If this project is used in academic work, reports, research, or derivative systems, please cite the GitHub repository:
+
+```
+Nogueira, Fabiano da Cruz. BR-UTM Certifier — Modular USS Compliance Certificate
+and Technical Report Generator with Digital Signature. GitHub, 2026.
+Available at: https://github.com/fabianofcn/br-utm-certifier
+```
+
+BibTeX:
+```bibtex
+@software{nogueira2026brutmcertifier,
+  author    = {Nogueira, Fabiano da Cruz},
+  title     = {BR-UTM Certifier — Modular USS Compliance Certificate and Technical Report Generator with Digital Signature},
+  year      = {2026},
+  publisher = {GitHub},
+  url       = {https://github.com/fabianofcn/br-utm-certifier}
+}
+```
+
