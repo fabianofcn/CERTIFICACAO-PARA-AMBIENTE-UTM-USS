@@ -2,6 +2,8 @@
 
 Automated generation of digitally signable USS compliance certificates and technical evaluation reports from Robot Framework test results.
 
+> **Relationship to [br-utm-certidao](https://github.com/fabianofcn/br-utm-certidao):** this project is a modular rewrite of `br-utm-certidao`, organized as a proper Python package with a configurable decision engine. The two repositories currently coexist; `br-utm-certidao` keeps its original auto-signing flow, while this one is the actively evolving codebase. Pick one as the system of record for new work to avoid duplicated maintenance.
+
 ---
 
 ## What it does
